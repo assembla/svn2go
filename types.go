@@ -22,13 +22,13 @@ const (
 	// PropRevAuthor is for author
 	PropRevAuthor = C.SVN_PROP_REVISION_AUTHOR
 	// PropRevDate is for date
-	PropRevDate   = C.SVN_PROP_REVISION_DATE
+	PropRevDate = C.SVN_PROP_REVISION_DATE
 	// PropRevLog is for log
-	PropRevLog    = C.SVN_PROP_REVISION_LOG
+	PropRevLog = C.SVN_PROP_REVISION_LOG
 	// EntryTypeNone is for unknown entry types
 	EntryTypeNone = C.svn_node_none
 	// EntryTypeDir is for dirs
-	EntryTypeDir  = C.svn_node_dir
+	EntryTypeDir = C.svn_node_dir
 )
 
 // Repo wraps a SVN repo
@@ -55,11 +55,11 @@ func NewCommitCollector(pool *C.apr_pool_t) *CommitCollector {
 
 // CommitCollector is used for collecting commit data
 type CommitCollector struct {
-	commits []Commit
+	commits   []Commit
 	revisions []int64
-	limit   int
-	r       *Repo
-	pool    *C.apr_pool_t
+	limit     int
+	r         *Repo
+	pool      *C.apr_pool_t
 }
 
 // Free frees C objects memory from commit collector

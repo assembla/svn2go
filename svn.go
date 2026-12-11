@@ -174,7 +174,7 @@ func (r *Repo) GetProperty(name string) (string, error) {
 // PropGet returns the prop value for a given prop in a given path in a given rev
 func (r *Repo) PropGet(path string, rev int64, propName string) (string, error) {
 	var (
-		value *C.svn_string_t
+		value        *C.svn_string_t
 		revisionRoot *C.svn_fs_root_t
 	)
 
@@ -242,12 +242,11 @@ func (r *Repo) PropList(path string, rev int64) (map[string]string, error) {
 		return nil, makeError(err)
 	}
 
-	// svn_error_t*
+	// svn_error_t *
 	// svn_fs_node_proplist(apr_hash_t **table_p,
 	//                      svn_fs_root_t *root,
 	//                      const char *path,
 	//                      apr_pool_t *pool);
-
 	if err := C.svn_fs_node_proplist(&props,
 		revisionRoot,
 		target,

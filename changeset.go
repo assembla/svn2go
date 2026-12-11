@@ -137,7 +137,7 @@ func (c *collector) collectChangedPaths(node *C.svn_repos_node_t, path string) e
 	var entry *ChangedEntry
 
 	if countMe {
-		entry = &ChangedEntry{Kind: int(node.kind), Action: string(node.action)}
+		entry = &ChangedEntry{Kind: int(node.kind), Action: string(byte(node.action))}
 		c.changes[fullPath] = entry
 		//log.Printf("%s '%s'\n", string(node.action), fullPath)
 	}
